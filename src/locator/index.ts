@@ -1332,7 +1332,7 @@ export class Locator {
   }
 
   async isEnabled(opts?: ActionOptions): Promise<boolean> {
-    const id = await this.resolveActionable(opts);
+    const id = await this.resolveVisible(opts);
     return this.ctx.driver.isElementEnabled(id);
   }
 
