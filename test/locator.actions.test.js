@@ -162,6 +162,20 @@ describe('Locator.press', () => {
       ['a'],
     );
   });
+
+  test('iOS nav key is sent to mobile: keys as `key`', async () => {
+    let call = null;
+    const { el: loc } = makeLocator(
+      { platform: Platform.IOS },
+      {
+        executeScript: async (cmd, args) => {
+          call = { cmd, args };
+        },
+      },
+    );
+    await loc.press('ArrowLeft');
+    assert.deepEqual(call, { cmd: 'mobile: keys', args: [{ keys: [{ key: '\uF702' }] }] });
+  });
 });
 
 // Sanity: the fake driver's elements carry the W3C key the resolver reads.

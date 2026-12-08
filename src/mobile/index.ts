@@ -612,11 +612,11 @@ export class Mobile {
       await this.driver.executeScript('mobile: pressKey', [{ keycode: code }]);
       return;
     }
-    const name = IOS_NAMED_KEYS[key];
-    if (name === undefined) {
+    const iosKey = IOS_NAMED_KEYS[key];
+    if (iosKey === undefined) {
       throw new Error(`mobile.press: unsupported iOS key "${key}"`);
     }
-    await this.driver.executeScript('mobile: keys', [{ keys: [{ name }] }]);
+    await this.driver.executeScript('mobile: keys', [{ keys: [{ key: iosKey }] }]);
   }
 
   async pressButton(button: HardwareButton): Promise<void> {

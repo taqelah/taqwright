@@ -38,17 +38,17 @@ export const ANDROID_NAMED_KEYS: Readonly<Record<string, number>> = {
 };
 
 /**
- * iOS named keys accepted by `mobile: keys`. Reliable on simulators with a
- * paired hardware keyboard; real-device support is murky and may throw —
- * surface the error rather than swallow it.
+ * iOS keys for `mobile: keys`, as `XCUIKeyboardKey` values: WebDriverAgent
+ * reads each entry's `key` and passes it to XCTest's `typeKey`. Real-device
+ * support is murky and may throw — surface the error rather than swallow it.
  */
 export const IOS_NAMED_KEYS: Readonly<Record<string, string>> = {
-  Enter: 'enter',
-  Tab: 'tab',
-  Backspace: 'delete',
-  ArrowUp: 'up',
-  ArrowDown: 'down',
-  ArrowLeft: 'left',
-  ArrowRight: 'right',
-  Escape: 'escape',
+  Enter: '\n',
+  Tab: '\t',
+  Backspace: '\x7f',
+  ArrowUp: '\uF700',
+  ArrowDown: '\uF701',
+  ArrowLeft: '\uF702',
+  ArrowRight: '\uF703',
+  Escape: '\x1b',
 };
