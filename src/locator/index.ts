@@ -757,9 +757,9 @@ export class Locator {
         return;
       }
     } else {
-      const name = IOS_NAMED_KEYS[key];
-      if (name !== undefined) {
-        await this.ctx.driver.executeScript('mobile: keys', [{ keys: [{ name }] }]);
+      const iosKey = IOS_NAMED_KEYS[key];
+      if (iosKey !== undefined) {
+        await this.ctx.driver.executeScript('mobile: keys', [{ keys: [{ key: iosKey }] }]);
         return;
       }
     }

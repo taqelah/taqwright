@@ -294,6 +294,20 @@ describe('Mobile.installApp', () => {
   }
 });
 
+describe('Mobile.press — iOS', () => {
+  // WebDriverAgent rejects a `mobile: keys` entry without a string `key`.
+  test('Enter is sent to mobile: keys as `key`', async () => {
+    let call = null;
+    const { mobile } = makeMobile(Platform.IOS, {
+      executeScript: async (cmd, args) => {
+        call = { cmd, args };
+      },
+    });
+    await mobile.press('Enter');
+    assert.deepEqual(call, { cmd: 'mobile: keys', args: [{ keys: [{ key: '\n' }] }] });
+  });
+});
+
 describe('Mobile.swipe — Android native gesture', () => {
   test("default 'up' swipe computes the 40–60% Y band at x=50%", async () => {
     let call = null;
