@@ -52,6 +52,23 @@ describe('Mobile.getBy* factories', () => {
     });
   });
 
+  test('iOS predicate literals escape backslashes before quotes', async () => {
+    // A label ending in a backslash used to close the literal early: \' became \\' , an
+    // escaped backslash followed by a bare quote.
+    const { findElements, cap } = findCapture();
+    const { mobile } = makeMobile(Platform.IOS, { findElements });
+    const label = "C:\\path\\ and O'Brien\\";
+    const lit = "C:\\\\path\\\\ and O\\'Brien\\\\";
+    assert.deepEqual(await strategyOf(mobile, (m) => m.getByText(label), cap), {
+      using: '-ios predicate string',
+      value: `label == '${lit}' OR value == '${lit}' OR name == '${lit}'`,
+    });
+    assert.deepEqual(await strategyOf(mobile, (m) => m.getByPlaceholder(label), cap), {
+      using: '-ios predicate string',
+      value: `placeholderValue == '${lit}'`,
+    });
+  });
+
   test('getById → accessibility id (iOS)', async () => {
     const { findElements, cap } = findCapture();
     const { mobile } = makeMobile(Platform.IOS, { findElements });
