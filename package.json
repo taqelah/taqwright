@@ -36,7 +36,9 @@
   },
   "overrides": {
     "@puppeteer/browsers": "^3.2.1",
-    "deepmerge-ts": "^8.0.1"
+    "deepmerge-ts": "^8.0.1",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   },
   "scripts": {
     "build": "tsc --build && node scripts/copy-assets.mjs",
