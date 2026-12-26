@@ -23,6 +23,16 @@ describe('Locator state queries', () => {
     );
   });
 
+  test('isEnabled returns false for a visible but disabled element', async () => {
+    const { el } = makeLocator({}, { isElementEnabled: async () => false });
+    assert.equal(await el.isEnabled(), false);
+  });
+
+  test('isEnabled still throws when the element never appears', async () => {
+    const { el } = makeLocator({}, { findElements: async () => [] });
+    await assert.rejects(el.isEnabled({ timeout: 60 }));
+  });
+
   test('getText returns the element text', async () => {
     const { el } = makeLocator({}, { getElementText: async () => 'Hello' });
     assert.equal(await el.getText(), 'Hello');
