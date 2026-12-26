@@ -1151,8 +1151,11 @@ const ANDROID_KEYCODES: Partial<Record<HardwareButton, number>> = {
   ENTER: 66,
 };
 
+// For a single-quoted NSPredicate literal. Backslashes first: escaping only the quote let a
+// value ending in a backslash turn \' into \\' and close the literal early. The LIME
+// recorder mirrors this exactly; change both together.
 function escapeSingleQuotes(s: string): string {
-  return s.replace(/'/g, "\\'");
+  return s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }
 
 // XPath has no string-escape syntax, so a literal containing both quote
